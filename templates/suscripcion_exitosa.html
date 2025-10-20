@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¡Suscripción exitosa!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ok:#16a34a; --bg:#f6f8fb; --card:#fff; --muted:#64748b; --title:#0f172a; }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter,system-ui,Arial,sans-serif; background:var(--bg);
+      color:#111827; display:flex; align-items:center; justify-content:center; min-height:100vh;
+    }
+    .card{
+      width: 620px; max-width:94vw; background:var(--card); border-radius:16px; padding:28px 28px 22px;
+      box-shadow: 0 12px 28px rgba(15,23,42,.08), 0 4px 10px rgba(15,23,42,.04);
+      text-align:center;
+    }
+    h1{ margin:4px 0 10px; color:var(--title); font-size:30px; letter-spacing:.2px }
+    .ok{
+      display:inline-flex; align-items:center; gap:10px; font-weight:600; color:var(--ok);
+      background: #ecfdf5; border:1px solid #bbf7d0; padding:8px 12px; border-radius:10px;
+    }
+    .box{
+      background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; text-align:left; margin:16px auto 10px;
+    }
+    .row{ margin:6px 0; }
+    .label{ color:var(--muted); font-weight:600; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .muted{ color:var(--muted); font-size:14px; }
+    .note{ margin-top:12px; font-size:13px; color:#475569 }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>¡Suscripción exitosa!</h1>
+    <div class="ok">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 7L9 18l-5-5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tu suscripción ha sido procesada correctamente.
+    </div>
+
+    <section class="box">
+      <div class="row"><span class="label">ID de Suscripción:</span>
+        <span class="mono"> {{ subscription_id }} </span>
+      </div>
+
+      <!-- 🔸 MOSTRAR el correo de los query params (correo_formulario) -->
+      <div class="row"><span class="label">Correo ingresado:</span>
+        <span class="mono"> {{ correo_formulario }} </span>
+      </div>
+
+      <!-- (Opcional) muestra el correo de PayPal en pequeño para auditoría -->
+      {% if correo %}
+      <div class="row muted">Correo de PayPal: <span class="mono">{{ correo }}</span></div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

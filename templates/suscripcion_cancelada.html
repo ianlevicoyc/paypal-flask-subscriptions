@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Suscripción Cancelada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #1E88E5;
+      --primary-dark: #1565C0;
+      --bg-color: #F4F6F8;
+      --text-color: #333333;
+      --error-bg: #FFEBEE;
+      --error-text: #C62828;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    h1 {
+      color: var(--error-text);
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: var(--text-color);
+      font-size: 1.1em;
+      line-height: 1.5;
+    }
+
+    .icon {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">❌</div>
+    <h1>Suscripción cancelada</h1>
+    <p>La suscripción ha sido cancelada por el usuario o no se completó el proceso.</p>
+    <p style="margin-top:10px;">Si quieres volver a iniciar el proceso, ingresa al <strong>link que se envió a tu correo</strong>.</p>
+
+  </div>
+</body>
+</html>

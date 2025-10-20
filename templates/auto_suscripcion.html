@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciando suscripción...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1E88E5; /* Azul corporativo */
+            --primary-dark: #1565C0;
+            --bg-color: #F4F6F8; /* Fondo gris claro */
+            --text-color: #333333;
+            --error-bg: #FFEBEE;
+            --error-text: #C62828;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .mensaje {
+            font-size: 1.2em;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mensaje img {
+            width: 28px;
+            height: 28px;
+            margin-right: 10px;
+        }
+
+        .spinner {
+            border: 6px solid #E0E0E0;
+            border-top: 6px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #error-container {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="mensaje" id="estado-texto">
+            <img src="https://cdn-icons-png.flaticon.com/512/189/189792.png" alt="loading">
+            <span>Iniciando proceso de suscripción…</span>
+        </div>
+
+        <div class="spinner" id="spinner"></div>
+
+        <div id="error-container">
+            <p>❌ El correo ingresado no está registrado o ocurrió un problema. Contacta al soporte.</p>
+        </div>
+    </div>
+
+    <script>
+        const nombre = "{{ nombre }}";
+        const apellido = "{{ apellido }}";
+        const correo = "{{ correo }}";
+
+        fetch("/api/suscripciones/iniciar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nombre, apellido, correo })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.url_aprobacion) {
+                window.location.href = data.url_aprobacion;
+            } else {
+                document.getElementById("spinner").style.display = "none";
+                document.getElementById("estado-texto").style.display = "none";
+                document.getElementById("error-container").style.display = "block";
+            }
+        })
+        .catch(err => {
+            document.getElementById("spinner").style.display = "none";
+            document.getElementById("estado-texto").style.display = "none";
+            document.getElementById("error-container").style.display = "block";
+        });
+    </script>
+</body>
+</html>
